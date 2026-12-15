@@ -1,4 +1,4 @@
-# Simple React Practice App
+# Simple React App
 
 A lightweight Vite + React playground built for practicing React components, hooks (`useState`, `useEffect`), and local state management.
 
