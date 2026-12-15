@@ -19,7 +19,7 @@ export default function App() {
     <main className="app">
       <header className="app-header">
         <div>
-          <h1 className="app-title">Simple React Practice App</h1>
+          <h1 className="app-title">Simple React App</h1>
           <p className="app-subtitle">
             A lightweight playground to test React hooks, components, and Antigravity.
           </p>
