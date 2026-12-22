@@ -1,64 +1,64 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 
-const STORAGE_KEY = 'simple-react-practice-todos'
+const STORAGE_KEY = "simple-react-practice-todos";
 
 const DEFAULT_TODOS = [
-  { id: 1, text: 'Explore src/App.jsx', done: true },
-  { id: 2, text: 'Modify CounterCard step sizes', done: false },
-  { id: 3, text: 'Ask Antigravity to add a new feature', done: false },
-]
+  { id: 1, text: "Explore src/App.jsx", done: true },
+  { id: 2, text: "Modify CounterCard step sizes", done: false },
+  { id: 3, text: "Ask Antigravity to add a new feature", done: false },
+];
 
 export function TodoCard() {
   const [todos, setTodos] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      return saved ? JSON.parse(saved) : DEFAULT_TODOS
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : DEFAULT_TODOS;
     } catch {
-      return DEFAULT_TODOS
+      return DEFAULT_TODOS;
     }
-  })
-  const [input, setInput] = useState('')
-  const [filter, setFilter] = useState('all')
+  });
+  const [input, setInput] = useState("");
+  const [filter, setFilter] = useState("all");
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos))
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
     } catch {
       // Ignore storage errors in restricted environments
     }
-  }, [todos])
+  }, [todos]);
 
   const addTodo = (e) => {
-    e.preventDefault()
-    const trimmed = input.trim()
-    if (!trimmed) return
+    e.preventDefault();
+    const trimmed = input.trim();
+    if (!trimmed) return;
 
     setTodos((prev) => [
       ...prev,
       { id: Date.now(), text: trimmed, done: false },
-    ])
-    setInput('')
-  }
+    ]);
+    setInput("");
+  };
 
   const toggleTodo = (id) => {
     setTodos((prev) =>
       prev.map((todo) =>
         todo.id === id ? { ...todo, done: !todo.done } : todo,
       ),
-    )
-  }
+    );
+  };
 
   const removeTodo = (id) => {
-    setTodos((prev) => prev.filter((todo) => todo.id !== id))
-  }
+    setTodos((prev) => prev.filter((todo) => todo.id !== id));
+  };
 
   const filteredTodos = todos.filter((todo) => {
-    if (filter === 'active') return !todo.done
-    if (filter === 'done') return todo.done
-    return true
-  })
+    if (filter === "active") return !todo.done;
+    if (filter === "done") return todo.done;
+    return true;
+  });
 
-  const remaining = todos.filter((t) => !t.done).length
+  const remaining = todos.filter((t) => !t.done).length;
 
   return (
     <section className="card" aria-label="Practice checklist">
@@ -76,17 +76,21 @@ export function TodoCard() {
           placeholder="Add a practice task..."
           aria-label="New practice task"
         />
-        <button type="submit" className="btn btn-primary" style={{ flex: '0 0 auto' }}>
+        <button
+          type="submit"
+          className="btn btn-primary"
+          style={{ flex: "0 0 auto" }}
+        >
           Add
         </button>
       </form>
 
       <div className="todo-filters" role="group" aria-label="Filter tasks">
-        {['all', 'active', 'done'].map((tab) => (
+        {["all", "active", "done"].map((tab) => (
           <button
             key={tab}
             type="button"
-            className={`pill ${filter === tab ? 'active' : ''}`}
+            className={`pill ${filter === tab ? "active" : ""}`}
             onClick={() => setFilter(tab)}
           >
             {tab[0].toUpperCase() + tab.slice(1)}
@@ -100,7 +104,7 @@ export function TodoCard() {
         <ul className="todo-list">
           {filteredTodos.map((todo) => (
             <li key={todo.id} className="todo-item">
-              <label className={`todo-label ${todo.done ? 'done' : ''}`}>
+              <label className={`todo-label ${todo.done ? "done" : ""}`}>
                 <input
                   type="checkbox"
                   checked={todo.done}
@@ -121,5 +125,5 @@ export function TodoCard() {
         </ul>
       )}
     </section>
-  )
+  );
 }
